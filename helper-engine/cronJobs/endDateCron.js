@@ -20,7 +20,7 @@ const getEndDate = (insertdate, seasondate, today) => {
 };
 
 const autoCalculationJob = async () => {
-  cron.schedule("* * * * *", async () => {
+  cron.schedule("0 6,18 * * *", async () => {
     try {
       const today = new Date();
       const [shopes, workers] = await Promise.all([
@@ -67,7 +67,7 @@ const autoCalculationJob = async () => {
           //   "find with logic :",
           //   endDate,
           // );
-          console.log("Start Date : ", startDate, "End Date : ", endDate);
+          // console.log("Start Date : ", startDate, "End Date : ", endDate);
 
           const loanCalculation = calculateAutoInterst(
             loanAmount,
@@ -149,13 +149,13 @@ const autoCalculationJob = async () => {
             today,
           );
 
-          console.log(
-            "IN Worker Cron Job : ",
-            "Start Date : ",
-            startDate,
-            "End Date : ",
-            endDate,
-          );
+          // console.log(
+          //   "IN Worker Cron Job : ",
+          //   "Start Date : ",
+          //   startDate,
+          //   "End Date : ",
+          //   endDate,
+          // );
 
           const giveAmount = trans?.give?.amount || 0;
           const giveCalculation = calculateAutoInterst(
