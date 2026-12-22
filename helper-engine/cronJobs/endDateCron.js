@@ -149,15 +149,13 @@ const autoCalculationJob = async () => {
             today,
           );
 
-          // console.log(
-          //   "for worker",
-          //   "sessionEnd Date :",
-          //   seasonEndDate?.endDate,
-          //   "setEnd Date :",
-          //   insertDate?.endDate,
-          //   "find with logic :",
-          //   endDate,
-          // );
+          console.log(
+            "IN Worker Cron Job : ",
+            "Start Date : ",
+            startDate,
+            "End Date : ",
+            endDate,
+          );
 
           const giveAmount = trans?.give?.amount || 0;
           const giveCalculation = calculateAutoInterst(
