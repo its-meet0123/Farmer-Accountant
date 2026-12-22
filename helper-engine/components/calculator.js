@@ -111,9 +111,9 @@ async function autoTotalForCasualWorker(ids, upComingTrans) {
 }
 
 async function autoTotalForHarvesterData(ids, upComingTrans) {
-  console.log("IDS:", ids, "upComingTrans: ", upComingTrans);
+  //console.log("IDS:", ids, "upComingTrans: ", upComingTrans);
   const harvesterDB = await Harvest.findById(ids.iD);
-  console.log("form harvester data :", harvesterDB);
+  // console.log("form harvester data :", harvesterDB);
 
   if (!harvesterDB) return null;
 
@@ -127,7 +127,7 @@ async function autoTotalForHarvesterData(ids, upComingTrans) {
       return transaction._id.toString() === ids.transactionId.toString();
     });
 
-    console.log("from Shema trans", getTransaction);
+    // console.log("from Shema trans", getTransaction);
     if (!getTransaction) {
       return upComingTrans;
     }
