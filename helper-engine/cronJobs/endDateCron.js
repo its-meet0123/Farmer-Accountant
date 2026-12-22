@@ -67,6 +67,7 @@ const autoCalculationJob = async () => {
           //   "find with logic :",
           //   endDate,
           // );
+          console.log("Start Date : ", startDate, "End Date : ", endDate);
 
           const loanCalculation = calculateAutoInterst(
             loanAmount,
