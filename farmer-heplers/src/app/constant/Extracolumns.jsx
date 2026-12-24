@@ -202,10 +202,12 @@ const getColumnsForViewPage = (t) => {
               {t("ViewPage.tableColumns.extandTableColumns.buyItem.briefText")}
             </p>
           ),
-          dataIndex: ["indBuy", "brief"],
+          dataIndex: "",
+          // dataIndex: ["indBuy", "brief"],
           key: "brief",
           width: 100,
-          render: (text) => {
+          render: (_, record) => {
+            const text = record?.paidReturn?.paidAmount + record?.returnAmount;
             return <p style={{ color: "#D73535" }}>{text}</p>;
           },
         },
@@ -215,10 +217,21 @@ const getColumnsForViewPage = (t) => {
               {t("ViewPage.tableColumns.extandTableColumns.buyItem.viaText")}
             </p>
           ),
-          dataIndex: ["indBuy", "handOver"],
+          dataIndex: "",
           key: "handOver",
           width: 100,
-          render: (text) => {
+          render: (_, record) => {
+            const paidReturn = record?.paidReturn;
+            let text;
+            if (paidReturn?.paymentType && paidReturn?.returnItemsBill) {
+              text = `${paidReturn?.paymentType}/${paidReturn?.returnItemsBill}`;
+            }
+            if (paidReturn?.paymentType) {
+              text = paidReturn?.paymentType;
+            }
+            if (paidReturn?.returnItemsBill) {
+              text = paidReturn?.returnItemsBill;
+            }
             return <p style={{ color: "#D73535" }}>{text}</p>;
           },
         },
@@ -848,7 +861,7 @@ const getWorkerTransactionColumnsForWorkerPage = (t) => {
             const crop = record.give.crop;
             const title = `${t("workerPage.tableColumns.extandTableColumns.gives.Crops.buttonTitle")}`;
             return (
-              record.give.crop.length > 0 && (
+              record.give.crop[0]?.rate > 0 && (
                 <Button
                   type="link"
                   onClick={() => showModal({ crop, title, t })}>
@@ -911,7 +924,7 @@ const getWorkerTransactionColumnsForWorkerPage = (t) => {
             const crop = record.take.crop;
             const title = `${t("workerPage.tableColumns.extandTableColumns.takes.Crops.buttonTitle")}`;
             return (
-              record.take.payment > 0 && (
+              crop[0]?.rate > 0 && (
                 <Button
                   type="link"
                   onClick={() => showModal({ crop, title, t })}>
