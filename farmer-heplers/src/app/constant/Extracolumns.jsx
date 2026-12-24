@@ -202,12 +202,12 @@ const getColumnsForViewPage = (t) => {
               {t("ViewPage.tableColumns.extandTableColumns.buyItem.briefText")}
             </p>
           ),
-          dataIndex: "",
-          // dataIndex: ["indBuy", "brief"],
+          //dataIndex: "",
+          dataIndex: ["indBuy", "brief"],
           key: "brief",
           width: 100,
-          render: (_, record) => {
-            const text = record?.paidReturn?.paidAmount + record?.returnAmount;
+          render: (text) => {
+            //const text = record?.paidReturn?.paidAmount + record?.returnAmount;
             return <p style={{ color: "#D73535" }}>{text}</p>;
           },
         },
@@ -217,23 +217,26 @@ const getColumnsForViewPage = (t) => {
               {t("ViewPage.tableColumns.extandTableColumns.buyItem.viaText")}
             </p>
           ),
-          dataIndex: "",
+          dataIndex: ["indBuy", "handOver"],
           key: "handOver",
           width: 100,
-          render: (_, record) => {
-            const paidReturn = record?.paidReturn;
-            let text;
-            if (paidReturn?.paymentType && paidReturn?.returnItemsBill) {
-              text = `${paidReturn?.paymentType}/${paidReturn?.returnItemsBill}`;
-            }
-            if (paidReturn?.paymentType) {
-              text = paidReturn?.paymentType;
-            }
-            if (paidReturn?.returnItemsBill) {
-              text = paidReturn?.returnItemsBill;
-            }
+          render: (text) => {
             return <p style={{ color: "#D73535" }}>{text}</p>;
           },
+          // render: (_, record) => {
+          //   const paidReturn = record?.paidReturn;
+          //   let text;
+          //   if (paidReturn?.paymentType && paidReturn?.returnItemsBill) {
+          //     text = `${paidReturn?.paymentType}/${paidReturn?.returnItemsBill}`;
+          //   }
+          //   if (paidReturn?.paymentType) {
+          //     text = paidReturn?.paymentType;
+          //   }
+          //   if (paidReturn?.returnItemsBill) {
+          //     text = paidReturn?.returnItemsBill;
+          //   }
+          //   return <p style={{ color: "#D73535" }}>{text}</p>;
+          // },
         },
       ],
     },
