@@ -14,7 +14,7 @@ const taxRouter = require("./routes/marketTax");
 const sessionExpireJob = require("./cronJobs/sessionCron");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
-const autoCalculationJob = require("./cronJobs/endDateCron");
+const { autoCalculationJob } = require("./cronJobs/endDateCron");
 
 const app = express();
 const PORT = process.env.PORT || 4001;
