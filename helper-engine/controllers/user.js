@@ -7,6 +7,7 @@ const EndDate = require("../models/endDate");
 const WorkerData = require("../models/worker");
 const { FieldWorker, Harvest } = require("../models/otherexpense");
 const MarketTax = require("../models/marketTax");
+const { runAutoCalculation } = require("../cronJobs/endDateCron");
 //const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -72,6 +73,10 @@ async function handleUserLogin(req, res) {
     const refreshToken = jwt.sign({ id: user.userId }, REFRESH_SECRET, {
       expiresIn: "30d",
     });
+
+    if (isMatch && accessToken && refreshToken) {
+      await runAutoCalculation(user?.userId);
+    }
 
     return res
       .cookie("refreshToken", refreshToken, {
