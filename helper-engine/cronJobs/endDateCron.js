@@ -341,4 +341,5 @@ const autoCalculationJob = async () => {
   });
 };
 
-module.exports = { autoCalculationJob, runAutoCalculation };
+module.exports = autoCalculationJob;
+module.exports = { runAutoCalculation };
